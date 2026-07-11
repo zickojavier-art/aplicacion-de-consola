@@ -53,7 +53,7 @@ function main() {
                 break;
 
             case "2":
-                alert("Lista de cursos (Próximamente)");
+                mostrarCursos();
                 break;
 
             case "3":
@@ -207,7 +207,122 @@ function calculadora() {
     alert("Resultado: " + resultado);
 
 }
+// ===============================================
+// MÓDULO CURSOS
+// ===============================================
 
+function mostrarCursos() {
+
+    let volver = false;
+
+    while (!volver) {
+
+        const opcion = prompt(
+`=================================
+        CURSOS
+=================================
+
+1. Mostrar cursos con FOR
+
+2. Mostrar cursos con WHILE
+
+3. Mostrar cursos con forEach
+
+4. Volver
+
+Seleccione una opción:`
+        );
+
+        switch (opcion) {
+
+            case "1":
+                recorrerConFor();
+                break;
+
+            case "2":
+                recorrerConWhile();
+                break;
+
+            case "3":
+                recorrerConForEach();
+                break;
+
+            case "4":
+                volver = true;
+                break;
+
+            default:
+                alert("Opción inválida.");
+
+        }
+
+    }
+
+}
+
+// ===============================================
+// RECORRER CON FOR
+// ===============================================
+
+function recorrerConFor() {
+
+    console.clear();
+
+    console.log("===== RECORRIDO CON FOR =====");
+
+    for (let i = 0; i < cursos.length; i++) {
+
+        console.log((i + 1) + ". " + cursos[i]);
+
+    }
+
+    alert("Revisa la consola del navegador.");
+
+}
+
+// ===============================================
+// RECORRER CON WHILE
+// ===============================================
+
+function recorrerConWhile() {
+
+    console.clear();
+
+    console.log("===== RECORRIDO CON WHILE =====");
+
+    let i = 0;
+
+    while (i < cursos.length) {
+
+        console.log((i + 1) + ". " + cursos[i]);
+
+        i++;
+
+    }
+
+    alert("Revisa la consola del navegador.");
+
+}
+
+// ===============================================
+// RECORRER CON FOREACH
+// ===============================================
+
+function recorrerConForEach() {
+
+    console.clear();
+
+    console.log("===== RECORRIDO CON forEach =====");
+
+    cursos.forEach(function(curso, indice){
+
+        console.log((indice + 1) + ". " + curso);
+
+    });
+
+    alert("Revisa la consola del navegador.");
+
+}
 // ===============================================
 // INICIO DEL PROGRAMA
 // ===============================================
