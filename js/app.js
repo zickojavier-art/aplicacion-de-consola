@@ -1,17 +1,96 @@
 // ======================================
 // Evaluación Módulo 3
 // Fundamentos de JavaScript
-// Autor: Francisco Javier Carroza Valdés
+// Autor: Francisco Javier Carroza Valdes
 // ======================================
 
-console.log("====================================");
-console.log(" Evaluación Módulo 3 - JavaScript ");
-console.log("====================================");
+console.clear();
 
-alert("¡Bienvenido a la Evaluación del Módulo 3!");
+console.log("======================================");
+console.log(" CALCULADORA - MÓDULO 3 ");
+console.log("======================================");
 
-let nombreUsuario = prompt("¿Cuál es tu nombre?");
+// --------------------------------------
+// Solicitar datos al usuario
+// --------------------------------------
 
-console.log("Nombre ingresado:", nombreUsuario);
+const numero1 = Number(prompt("Ingrese el primer número:"));
+const numero2 = Number(prompt("Ingrese el segundo número:"));
 
-alert("Hola " + nombreUsuario + ". ¡Comencemos!");
+// --------------------------------------
+// Validación
+// --------------------------------------
+
+if (isNaN(numero1) || isNaN(numero2)) {
+    alert("Debe ingresar solamente números.");
+    console.error("Error: se ingresó un valor no numérico.");
+} else {
+
+    // --------------------------------------
+    // Funciones
+    // --------------------------------------
+
+    function sumar(a, b) {
+        return a + b;
+    }
+
+    function restar(a, b) {
+        return a - b;
+    }
+
+    function multiplicar(a, b) {
+        return a * b;
+    }
+
+    function dividir(a, b) {
+        if (b === 0) {
+            return "No se puede dividir por cero.";
+        }
+
+        return a / b;
+    }
+
+    // --------------------------------------
+    // Menú
+    // --------------------------------------
+
+    const opcion = prompt(
+`Seleccione una operación:
+
+1 - Sumar
+2 - Restar
+3 - Multiplicar
+4 - Dividir`
+    );
+
+    let resultado;
+
+    switch (opcion) {
+
+        case "1":
+            resultado = sumar(numero1, numero2);
+            break;
+
+        case "2":
+            resultado = restar(numero1, numero2);
+            break;
+
+        case "3":
+            resultado = multiplicar(numero1, numero2);
+            break;
+
+        case "4":
+            resultado = dividir(numero1, numero2);
+            break;
+
+        default:
+            resultado = "Opción inválida.";
+    }
+
+    console.log("------------------------------");
+    console.log("Resultado:", resultado);
+    console.log("------------------------------");
+
+    alert("Resultado: " + resultado);
+
+}
