@@ -66,7 +66,7 @@ function main() {
 
             case "5":
                 usuario.mostrarInformacion();
-                alert("Revisa la consola para ver la información del usuario.");
+                 alert("Revisa la consola para ver la información del usuario.");
                 break;
 
             case "6":
