@@ -1,96 +1,115 @@
-// ======================================
-// Evaluación Módulo 3
-// Fundamentos de JavaScript
+// ===============================================
+// Proyecto: Aplicación de Consola
+// Módulo 3 - Fundamentos de JavaScript
 // Autor: Francisco Javier Carroza Valdes
-// ======================================
+// ===============================================
 
-console.clear();
+// -------------------------------
+// Datos de la aplicación
+// -------------------------------
 
-console.log("======================================");
-console.log(" CALCULADORA - MÓDULO 3 ");
-console.log("======================================");
+const cursos = [
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Vue.js",
+    "React",
+    "Node.js"
+];
 
-// --------------------------------------
-// Solicitar datos al usuario
-// --------------------------------------
+const estudiantes = [
+    { id: 1, nombre: "Ana", edad: 22 },
+    { id: 2, nombre: "Carlos", edad: 25 },
+    { id: 3, nombre: "María", edad: 20 }
+];
 
-const numero1 = Number(prompt("Ingrese el primer número:"));
-const numero2 = Number(prompt("Ingrese el segundo número:"));
+const usuario = {
+    nombre: "Francisco",
+    curso: "Fundamentos de JavaScript",
 
-// --------------------------------------
-// Validación
-// --------------------------------------
-
-if (isNaN(numero1) || isNaN(numero2)) {
-    alert("Debe ingresar solamente números.");
-    console.error("Error: se ingresó un valor no numérico.");
-} else {
-
-    // --------------------------------------
-    // Funciones
-    // --------------------------------------
-
-    function sumar(a, b) {
-        return a + b;
+    mostrarInformacion() {
+        console.log("Usuario:", this.nombre);
+        console.log("Curso:", this.curso);
     }
+};
 
-    function restar(a, b) {
-        return a - b;
-    }
+// -------------------------------
+// Función principal
+// -------------------------------
 
-    function multiplicar(a, b) {
-        return a * b;
-    }
+function main() {
 
-    function dividir(a, b) {
-        if (b === 0) {
-            return "No se puede dividir por cero.";
+    let salir = false;
+
+    while (!salir) {
+
+        const opcion = mostrarMenu();
+
+        switch (opcion) {
+
+            case "1":
+                alert("Calculadora (Próximamente)");
+                break;
+
+            case "2":
+                alert("Lista de cursos (Próximamente)");
+                break;
+
+            case "3":
+                alert("Filtrar cursos (Próximamente)");
+                break;
+
+            case "4":
+                alert("Gestión de estudiantes (Próximamente)");
+                break;
+
+            case "5":
+                alert("Información del usuario (Próximamente)");
+                break;
+
+            case "6":
+                alert("Gracias por utilizar la aplicación.");
+                salir = true;
+                break;
+
+            default:
+                alert("Opción inválida.");
         }
 
-        return a / b;
     }
-
-    // --------------------------------------
-    // Menú
-    // --------------------------------------
-
-    const opcion = prompt(
-`Seleccione una operación:
-
-1 - Sumar
-2 - Restar
-3 - Multiplicar
-4 - Dividir`
-    );
-
-    let resultado;
-
-    switch (opcion) {
-
-        case "1":
-            resultado = sumar(numero1, numero2);
-            break;
-
-        case "2":
-            resultado = restar(numero1, numero2);
-            break;
-
-        case "3":
-            resultado = multiplicar(numero1, numero2);
-            break;
-
-        case "4":
-            resultado = dividir(numero1, numero2);
-            break;
-
-        default:
-            resultado = "Opción inválida.";
-    }
-
-    console.log("------------------------------");
-    console.log("Resultado:", resultado);
-    console.log("------------------------------");
-
-    alert("Resultado: " + resultado);
 
 }
+
+// -------------------------------
+// Menú principal
+// -------------------------------
+
+function mostrarMenu() {
+
+    return prompt(
+`=========================================
+APLICACIÓN DE CONSOLA - MÓDULO 3
+=========================================
+
+1. Calculadora
+
+2. Ver cursos
+
+3. Filtrar cursos
+
+4. Gestión de estudiantes
+
+5. Información del usuario
+
+6. Salir
+
+Seleccione una opción:`
+    );
+
+}
+
+// -------------------------------
+// Inicio del programa
+// -------------------------------
+
+main();
