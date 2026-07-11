@@ -4,9 +4,9 @@
 // Autor: Francisco Javier Carroza Valdes
 // ===============================================
 
-// -------------------------------
-// Datos de la aplicación
-// -------------------------------
+// ===============================================
+// DATOS DE LA APLICACIÓN
+// ===============================================
 
 const cursos = [
     "JavaScript",
@@ -28,14 +28,15 @@ const usuario = {
     curso: "Fundamentos de JavaScript",
 
     mostrarInformacion() {
-        console.log("Usuario:", this.nombre);
+        console.log("===== INFORMACIÓN DEL USUARIO =====");
+        console.log("Nombre:", this.nombre);
         console.log("Curso:", this.curso);
     }
 };
 
-// -------------------------------
-// Función principal
-// -------------------------------
+// ===============================================
+// FUNCIÓN PRINCIPAL
+// ===============================================
 
 function main() {
 
@@ -48,7 +49,7 @@ function main() {
         switch (opcion) {
 
             case "1":
-                alert("Calculadora (Próximamente)");
+                calculadora();
                 break;
 
             case "2":
@@ -64,7 +65,8 @@ function main() {
                 break;
 
             case "5":
-                alert("Información del usuario (Próximamente)");
+                usuario.mostrarInformacion();
+                alert("Revisa la consola para ver la información del usuario.");
                 break;
 
             case "6":
@@ -73,22 +75,23 @@ function main() {
                 break;
 
             default:
-                alert("Opción inválida.");
+                alert("Opción inválida. Intente nuevamente.");
+
         }
 
     }
 
 }
 
-// -------------------------------
-// Menú principal
-// -------------------------------
+// ===============================================
+// MENÚ PRINCIPAL
+// ===============================================
 
 function mostrarMenu() {
 
     return prompt(
 `=========================================
-APLICACIÓN DE CONSOLA - MÓDULO 3
+ APLICACIÓN DE CONSOLA - MÓDULO 3
 =========================================
 
 1. Calculadora
@@ -108,8 +111,105 @@ Seleccione una opción:`
 
 }
 
-// -------------------------------
-// Inicio del programa
-// -------------------------------
+// ===============================================
+// OPERACIONES MATEMÁTICAS
+// ===============================================
+
+function sumar(numero1, numero2) {
+
+    return numero1 + numero2;
+
+}
+
+function restar(numero1, numero2) {
+
+    return numero1 - numero2;
+
+}
+
+function multiplicar(numero1, numero2) {
+
+    return numero1 * numero2;
+
+}
+
+function dividir(numero1, numero2) {
+
+    if (numero2 === 0) {
+
+        return "No es posible dividir por cero.";
+
+    }
+
+    return numero1 / numero2;
+
+}
+
+// ===============================================
+// MÓDULO CALCULADORA
+// ===============================================
+
+function calculadora() {
+
+    console.clear();
+
+    console.log("================================");
+    console.log("        CALCULADORA");
+    console.log("================================");
+
+    const numero1 = Number(prompt("Ingrese el primer número:"));
+    const numero2 = Number(prompt("Ingrese el segundo número:"));
+
+    if (isNaN(numero1) || isNaN(numero2)) {
+
+        alert("Debe ingresar únicamente números.");
+
+        return;
+
+    }
+
+    const operacion = prompt(
+`Seleccione una operación
+
+1. Sumar
+2. Restar
+3. Multiplicar
+4. Dividir`
+    );
+
+    let resultado;
+
+    switch (operacion) {
+
+        case "1":
+            resultado = sumar(numero1, numero2);
+            break;
+
+        case "2":
+            resultado = restar(numero1, numero2);
+            break;
+
+        case "3":
+            resultado = multiplicar(numero1, numero2);
+            break;
+
+        case "4":
+            resultado = dividir(numero1, numero2);
+            break;
+
+        default:
+            resultado = "Opción inválida.";
+
+    }
+
+    console.log("Resultado:", resultado);
+
+    alert("Resultado: " + resultado);
+
+}
+
+// ===============================================
+// INICIO DEL PROGRAMA
+// ===============================================
 
 main();
