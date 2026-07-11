@@ -57,7 +57,7 @@ function main() {
                 break;
 
             case "3":
-                alert("Filtrar cursos (Próximamente)");
+                filtrarCursos();
                 break;
 
             case "4":
@@ -321,6 +321,148 @@ function recorrerConForEach() {
     });
 
     alert("Revisa la consola del navegador.");
+
+}
+
+// ===============================================
+// MÓDULO FILTRAR CURSOS
+// ===============================================
+
+/*
+    Este módulo permite filtrar los cursos
+    utilizando el método filter() de dos formas:
+    1. Buscar por una palabra o letra.
+    2. Filtrar por cantidad mínima de caracteres.
+*/
+
+function filtrarCursos() {
+
+    let volver = false;
+
+    while (!volver) {
+
+        const opcion = prompt(
+`=================================
+      FILTRAR CURSOS
+=================================
+
+1. Buscar por palabra o letra
+
+2. Filtrar por cantidad de letras
+
+3. Volver
+
+Seleccione una opción:`
+        );
+
+        switch (opcion) {
+
+            case "1":
+                filtrarPorTexto();
+                break;
+
+            case "2":
+                filtrarPorCantidadLetras();
+                break;
+
+            case "3":
+                volver = true;
+                break;
+
+            default:
+                alert("Opción inválida.");
+
+        }
+
+    }
+
+}
+// ===============================================
+// FILTRAR POR TEXTO
+// ===============================================
+
+/*
+    Busca cursos que contengan una letra
+    o una palabra escrita por el usuario.
+*/
+
+function filtrarPorTexto() {
+
+    console.clear();
+
+    const texto = prompt("Ingrese una palabra o una letra:").toLowerCase();
+
+    const resultado = cursos.filter(function(curso) {
+
+        return curso.toLowerCase().includes(texto);
+
+    });
+
+    console.log("===== RESULTADOS =====");
+
+    if (resultado.length === 0) {
+
+        console.log("No se encontraron cursos.");
+
+    } else {
+
+        resultado.forEach(function(curso, indice) {
+
+            console.log((indice + 1) + ". " + curso);
+
+        });
+
+    }
+
+    alert("Revisa la consola.");
+
+}
+// ===============================================
+// FILTRAR POR CANTIDAD DE LETRAS
+// ===============================================
+
+/*
+    Muestra los cursos cuyo nombre tenga
+    una cantidad mínima de caracteres.
+*/
+
+function filtrarPorCantidadLetras() {
+
+    console.clear();
+
+    const cantidad = Number(prompt("Mostrar cursos con más de cuántas letras?"));
+
+    if (isNaN(cantidad)) {
+
+        alert("Debe ingresar un número.");
+
+        return;
+
+    }
+
+    const resultado = cursos.filter(function(curso) {
+
+        return curso.length > cantidad;
+
+    });
+
+    console.log("===== RESULTADOS =====");
+
+    if (resultado.length === 0) {
+
+        console.log("No existen cursos con esa cantidad de letras.");
+
+    } else {
+
+        resultado.forEach(function(curso, indice) {
+
+            console.log((indice + 1) + ". " + curso);
+
+        });
+
+    }
+
+    alert("Revisa la consola.");
 
 }
 // ===============================================
