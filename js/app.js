@@ -61,7 +61,7 @@ function main() {
                 break;
 
             case "4":
-                alert("Gestión de estudiantes (Próximamente)");
+                gestionEstudiantes();
                 break;
 
             case "5":
@@ -461,6 +461,118 @@ function filtrarPorCantidadLetras() {
         });
 
     }
+
+    alert("Revisa la consola.");
+
+}
+// ===============================================
+// MÓDULO GESTIÓN DE ESTUDIANTES
+// ===============================================
+
+/*
+    Este módulo permite recorrer un arreglo
+    de objetos utilizando los métodos
+    forEach() y map().
+*/
+
+function gestionEstudiantes() {
+
+    let volver = false;
+
+    while (!volver) {
+
+        const opcion = prompt(
+`=================================
+   GESTIÓN DE ESTUDIANTES
+=================================
+
+1. Mostrar todos los estudiantes
+
+2. Mostrar solo los nombres
+
+3. Volver
+
+Seleccione una opción:`
+        );
+
+        switch (opcion) {
+
+            case "1":
+                mostrarEstudiantes();
+                break;
+
+            case "2":
+                mostrarNombresEstudiantes();
+                break;
+
+            case "3":
+                volver = true;
+                break;
+
+            default:
+                alert("Opción inválida.");
+
+        }
+
+    }
+
+}
+
+// ===============================================
+// MOSTRAR ESTUDIANTES (forEach)
+// ===============================================
+
+/*
+    Recorre el arreglo de estudiantes utilizando
+    el método forEach() y muestra toda su información.
+*/
+
+function mostrarEstudiantes() {
+
+    console.clear();
+
+    console.log("===== LISTA DE ESTUDIANTES =====");
+
+    estudiantes.forEach(function(estudiante) {
+
+        console.log(
+            "ID: " + estudiante.id +
+            " | Nombre: " + estudiante.nombre +
+            " | Edad: " + estudiante.edad + " años"
+        );
+
+    });
+
+    alert("Revisa la consola.");
+
+}
+
+// ===============================================
+// MOSTRAR NOMBRES (map)
+// ===============================================
+
+/*
+    Utiliza map() para obtener únicamente
+    los nombres de los estudiantes.
+*/
+
+function mostrarNombresEstudiantes() {
+
+    console.clear();
+
+    console.log("===== NOMBRES DE ESTUDIANTES =====");
+
+    const nombres = estudiantes.map(function(estudiante) {
+
+        return estudiante.nombre;
+
+    });
+
+    nombres.forEach(function(nombre, indice) {
+
+        console.log((indice + 1) + ". " + nombre);
+
+    });
 
     alert("Revisa la consola.");
 
