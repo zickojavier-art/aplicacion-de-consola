@@ -149,13 +149,17 @@ function dividir(numero1, numero2) {
 // MÓDULO CALCULADORA
 // ===============================================
 
+// ===============================================
+// MÓDULO CALCULADORA
+// ===============================================
+
 function calculadora() {
 
     console.clear();
 
-    console.log("================================");
-    console.log("        CALCULADORA");
-    console.log("================================");
+    console.log("======================================");
+    console.log("           CALCULADORA");
+    console.log("======================================");
 
     const numero1 = Number(prompt("Ingrese el primer número:"));
     const numero2 = Number(prompt("Ingrese el segundo número:"));
@@ -168,43 +172,71 @@ function calculadora() {
 
     }
 
-    const operacion = prompt(
-`Seleccione una operación
+    // Operaciones utilizando funciones
 
-1. Sumar
-2. Restar
-3. Multiplicar
-4. Dividir`
-    );
+    const suma = sumar(numero1, numero2);
+    const resta = restar(numero1, numero2);
+    const multiplicacion = multiplicar(numero1, numero2);
+    const division = dividir(numero1, numero2);
 
-    let resultado;
+    // Mostrar resultados
 
-    switch (operacion) {
+    console.log("Primer número: " + numero1);
+    console.log("Segundo número: " + numero2);
 
-        case "1":
-            resultado = sumar(numero1, numero2);
-            break;
+    console.log("--------------------------------------");
 
-        case "2":
-            resultado = restar(numero1, numero2);
-            break;
+    console.log("Suma: " + suma);
+    console.log("Resta: " + resta);
+    console.log("Multiplicación: " + multiplicacion);
+    console.log("División: " + division);
 
-        case "3":
-            resultado = multiplicar(numero1, numero2);
-            break;
+    console.log("--------------------------------------");
 
-        case "4":
-            resultado = dividir(numero1, numero2);
-            break;
+    // Ejemplo de IF
 
-        default:
-            resultado = "Opción inválida.";
+    if (suma > 10) {
+
+        console.log("La suma es mayor que 10");
 
     }
 
-    console.log("Resultado:", resultado);
+    // Ejemplo de IF / ELSE
 
-    alert("Resultado: " + resultado);
+    if (multiplicacion > 20) {
+
+        console.log("La multiplicación es mayor que 20");
+
+    } else {
+
+        console.log("La multiplicación no es mayor que 20");
+
+    }
+
+    // Ejemplo de SWITCH
+
+    switch (division) {
+
+        case 0:
+            console.log("La división es igual a 0");
+            break;
+
+        case 2:
+            console.log("La división es igual a 2");
+            break;
+
+        case 4:
+            console.log("La división es igual a 4");
+            break;
+
+        default:
+            console.log("La división no es igual a 0, 2 ni 4");
+
+    }
+
+    console.log("======================================");
+
+    alert("Operaciones realizadas. Revisa la consola.");
 
 }
 // ===============================================
@@ -348,7 +380,7 @@ function filtrarCursos() {
 
 1. Buscar por palabra o letra
 
-2. Filtrar por cantidad de letras
+2. Filtrar por cantidad de l    etras
 
 3. Volver
 
